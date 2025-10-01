@@ -1,0 +1,6 @@
+POSTGRES_DSN=postgres://postgres:postgres@localhost:5432/assignment?sslmode=disable
+PORT=8080
+PRICE_STALE_MINUTES=15
+PRICE_FETCH_INTERVAL=1h
+
+

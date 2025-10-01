@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Stocky Assignment API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "http://localhost:8080/health" }
+    },
+    {
+      "name": "Create Reward",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/reward",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"<uuid>\",\n  \"symbol\": \"AAPL\",\n  \"quantity\": 1.5,\n  \"external_id\": \"ext-123\",\n  \"timestamp\": 1727740800,\n  \"reason\": \"bonus\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Today Stocks",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/today-stocks/<uuid>"
+      }
+    },
+    {
+      "name": "Stats",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/stats/<uuid>"
+      }
+    },
+    {
+      "name": "Portfolio",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/portfolio/<uuid>"
+      }
+    },
+    {
+      "name": "Historical INR",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/historical-inr/<uuid>"
+      }
+    },
+    {
+      "name": "Corporate Action - Split",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/corporate-action",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"symbol\": \"AAPL\",\n  \"action_type\": \"split\",\n  \"multiplier\": 0.5,\n  \"effective_date\": \"2025-10-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Corporate Action - Apply History",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/corporate-action/apply-history",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"symbol\": \"AAPL\",\n  \"multiplier\": 0.5,\n  \"effective_date\": \"2025-10-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Reward Adjustment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/reward/adjustment",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"external_id_or_reward_id\": \"ext-123\",\n  \"reason\": \"duplicate\"\n}"
+        }
+      }
+    }
+  ]
+}
